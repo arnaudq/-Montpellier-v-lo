@@ -225,6 +225,16 @@ def main() -> int:
     shutil.copy2(C.DIR_SORTIES / etalab, C.DIR_SERVICES / etalab)
     for f in ("indicateurs.json", "controle_qualite.json", "rapport_controle_qualite.md"):
         shutil.copy2(C.DIR_SORTIES / f, C.DIR_SERVICES / f)
+    # Profil des contributeurs OSM (02_traitement/contributeurs.py), publié s'il porte sur les mêmes données
+    contributeurs = None
+    chemin_contrib = C.DIR_SORTIES / "contributeurs.json"
+    if chemin_contrib.exists():
+        contributeurs = json.loads(chemin_contrib.read_text(encoding="utf-8"))
+        if contributeurs["meta"]["date_donnees_osm"] == ind["meta"]["date_donnees_osm"]:
+            shutil.copy2(chemin_contrib, C.DIR_SERVICES / chemin_contrib.name)
+        else:
+            log("Profil des contributeurs d'une autre campagne : non publié (relancer 02_traitement/contributeurs.py)")
+            contributeurs = None
 
     # -- Vignettes ---------------------------------------------------------------
     commune = couches["commune"]
@@ -324,7 +334,7 @@ def main() -> int:
     # -- Données des applications --------------------------------------------------------
     paquet = {"version": version, "indicateurs": ind, "qc": qc, "catalogue": catalogue, "historique": historique,
               "services": {s["id"]: {k: v for k, v in s.items() if k != "description"} for s in services},
-              "couches": couches}
+              "couches": couches, "contributeurs": contributeurs}
     (C.DIR_APPLIS_DATA / "donnees.js").write_text(
         "/* Généré par 03_publication/publication.py, ne pas modifier à la main */\n"
         "window.MV_DATA = " + json.dumps(paquet, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")

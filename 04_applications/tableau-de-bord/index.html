@@ -109,16 +109,37 @@
 
   .w-tete calcite-segmented-control { flex: none; }
 
+  /* Contributeurs OpenStreetMap : une rangée sous la grille principale, masquée sans données */
+  .grille.grille-contrib { padding-top: 0; grid-template-rows: 300px;
+    grid-template-areas: "contrib contrib contrib contrib contrib contrib contrib outils outils outils outils outils"; }
+  .grille-contrib[hidden] { display: none; }
+  .w-contrib { grid-area: contrib; } .w-outils { grid-area: outils; }
+  .contrib-corps { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 18px; }
+  .chiffres { display: flex; flex-direction: column; justify-content: space-around; gap: 8px; min-width: 0; }
+  .c-valeur { font-size: 26px; font-weight: 600; line-height: 1.1; color: var(--d-texte); font-variant-numeric: tabular-nums; }
+  .c-unite { font-size: 13px; font-weight: 500; color: var(--d-texte-2); margin-left: 5px; }
+  .c-sous { font-size: 12px; line-height: 1.35; color: var(--d-muet); margin-top: 2px; }
+  .contrib-graph { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+  .c-legende { font-size: 12px; color: var(--d-texte-2); padding-bottom: 4px; }
+  .c-zone { position: relative; flex: 1; min-height: 0; }
+  .c-zone .graph, .c-zone .tableau { inset: 0; }
+
   @media (max-width: 1280px) {
     .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grille { grid-template-columns: 1fr 1fr; grid-template-rows: 460px 290px 330px 360px;
       grid-template-areas: "carte carte" "annees cumul" "types quart" "liste liste"; }
+    .grille.grille-contrib { grid-template-rows: 300px 240px; grid-template-areas: "contrib contrib" "outils outils"; }
   }
   @media (max-width: 760px) {
     .tuiles { grid-template-columns: 1fr 1fr; }
     .i-valeur { font-size: 28px; }
     .grille { grid-template-columns: 1fr; grid-template-rows: 380px 280px 280px 340px 340px 380px;
       grid-template-areas: "carte" "annees" "cumul" "types" "quart" "liste"; }
+    .grille.grille-contrib { grid-template-rows: 520px 260px; grid-template-areas: "contrib" "outils"; }
+    .contrib-corps { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+    .chiffres { flex-direction: row; flex-wrap: wrap; gap: 10px 16px; }
+    .chiffre { flex: 1 1 140px; }
+    .c-valeur { font-size: 22px; }
     .fiabilite .lien { margin-left: 0; }
     .selecteur calcite-select { width: calc(50vw - 30px); }
     .entete { position: static; }
@@ -206,6 +227,30 @@
 
 </main>
 
+<div class="grille grille-contrib" id="contrib" hidden>
+  <section class="widget w-contrib" aria-label="Contributeurs OpenStreetMap">
+    <header class="w-tete"><h2>Qui cartographie le réseau ? <span class="w-desc" id="contrib-desc"></span></h2>
+      <calcite-segmented-control id="m-contrib" scale="s">
+        <calcite-segmented-control-item value="contributeurs" checked>Comptes</calcite-segmented-control-item>
+        <calcite-segmented-control-item value="modifications">Modifications</calcite-segmented-control-item>
+      </calcite-segmented-control>
+      <button class="w-btn" data-table="contrib" title="Afficher les données" aria-pressed="false"><calcite-icon icon="table" scale="s"></calcite-icon></button></header>
+    <div class="w-corps contrib-corps">
+      <div class="chiffres" id="contrib-chiffres"></div>
+      <div class="contrib-graph">
+        <div class="c-legende" id="contrib-legende"></div>
+        <div class="c-zone"><div class="graph"><canvas id="g-contrib"></canvas></div><div class="tableau" hidden></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="widget w-outils" aria-label="Outils de contribution">
+    <header class="w-tete"><h2>Outils utilisés <span class="w-desc" id="outils-desc"></span></h2>
+      <button class="w-btn" data-table="outils" title="Afficher les données" aria-pressed="false"><calcite-icon icon="table" scale="s"></calcite-icon></button></header>
+    <div class="w-corps"><div class="graph"><canvas id="g-outils"></canvas></div><div class="tableau" hidden></div></div>
+  </section>
+</div>
+
 <script src="../data/communes.js"></script>
 <script src="../assets/charger.js"></script>
 <script src="../assets/commun.js"></script>
@@ -227,7 +272,7 @@
     ...ind.meta.annee_reference && D.indicateurs.par_mandat.map((m) => ({ id: m.id, libelle: m.libelle, a0: m.debut, a1: m.fin })),
     ...Array.from({ length: A1 - A0 + 1 }, (_, i) => A1 - i).map((y) => ({ id: "a" + y, libelle: y === A1 ? `${y} (en cours)` : String(y), a0: y, a1: y })),
   ];
-  const etat = { periode: "tout", quartier: "", type: "", mTypes: "periode", mQuart: "densite", selection: null };
+  const etat = { periode: "tout", quartier: "", type: "", mTypes: "periode", mQuart: "densite", mContrib: "contributeurs", selection: null };
   // Liens partageables : ?periode=m2020&quartier=...&type=...
   const U = new URLSearchParams(location.search);
   if (PERIODES.some((p) => p.id === U.get("periode"))) etat.periode = U.get("periode");
@@ -269,6 +314,7 @@
   versComparaison.addEventListener("click", () => (location.href = MV.lien("../comparaison/index.html")));
   document.getElementById("m-types").addEventListener("calciteSegmentedControlChange", (e) => { etat.mTypes = e.target.value; majTypes(); });
   document.getElementById("m-quart").addEventListener("calciteSegmentedControlChange", (e) => { etat.mQuart = e.target.value; majQuartiers(); });
+  document.getElementById("m-contrib").addEventListener("calciteSegmentedControlChange", (e) => { etat.mContrib = e.target.value; majContrib(); rendreTable("contrib"); });
   document.getElementById("sous-titre").textContent =
     `Données OpenStreetMap au ${fmt.date(dateDonnees)} · version ${D.version} · ${ind.meta.departement} · ${fmt.n0(ind.meta.population)} habitants`;
 
@@ -431,6 +477,66 @@
     tables.quart = { cols: ["Quartier", "Réseau (km)", "Voirie (km)", "km / 100 km", "Réalisé période (km)"],
       rows: lignes.map((x) => [x.q, +x.kmRes.toFixed(2), x.voirie, +x.densite.toFixed(1), +x.real.toFixed(2)]) };
   }
+  // ---------- Contributeurs OpenStreetMap ----------
+  // Agrégats calculés par 02_traitement/contributeurs.py, sans aucun pseudo. Toute la commune : seuls les filtres de période s'appliquent.
+  const CO = D.contributeurs;
+  const pl = (n, un, plusieurs) => `${fmt.n0(n)} ${n > 1 ? plusieurs : un}`;
+  let gContrib = null, gOutils = null;
+  const PA = CO ? CO.par_annee.filter((x) => x.annee >= A0 && x.annee <= A1) : [];
+  if (CO) {
+    document.getElementById("contrib").hidden = false;
+    gContrib = new Chart(document.getElementById("g-contrib"), {
+      type: "bar",
+      data: { labels: PA.map((x) => lib(x.annee)), datasets: [{ data: [], backgroundColor: [], borderRadius: 3, borderSkipped: "start", maxBarThickness: 26 }] },
+      options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+        scales: { x: axeX, y: { ...axeY, beginAtZero: true, ticks: { ...axeY.ticks, precision: 0 } } },
+        plugins: { tooltip: { callbacks: {
+          title: (i) => (PA[i[0].dataIndex].annee === A1 ? `${A1} (au ${fmt.date(dateDonnees)})` : String(PA[i[0].dataIndex].annee)),
+          label: (c) => { const x = PA[c.dataIndex];
+            return [` ${pl(x.contributeurs, "compte actif", "comptes actifs")}, dont ${pl(x.nouveaux, "nouveau", "nouveaux")}`,
+              ` ${pl(x.modifications, "modification", "modifications")}`]; } } } },
+        onClick: (_e, el) => { if (!el.length) return; const y = PA[el[0].index].annee; regler("periode", etat.periode === "a" + y ? "tout" : "a" + y); },
+        onHover: (e, el) => (e.native.target.style.cursor = el.length ? "pointer" : "default") },
+    });
+    gOutils = new Chart(document.getElementById("g-outils"), {
+      type: "bar", data: { labels: [], datasets: [{ data: [], backgroundColor: "#3987e5", borderRadius: 3, borderSkipped: "start", barPercentage: 0.78, categoryPercentage: 0.9, maxBarThickness: 28 }] },
+      options: { indexAxis: "y", maintainAspectRatio: false, layout: { padding: { right: 44 } },
+        scales: { x: { ...axeY, beginAtZero: true, ticks: { ...axeY.ticks, callback: (v) => v + " %" } }, y: { ...axeX, ticks: { color: "#c3c2b7" } } },
+        plugins: { tooltip: { callbacks: { label: (c) => ` ${fmt.n0(c.raw)} % des modifications` } } } },
+    });
+  }
+  function majContrib() {
+    if (!CO) return;
+    const p = P(), x = CO.periodes[p.id] || { modifications: 0, contributeurs: 0 };
+    const per = p.a0 === p.a1 ? String(p.a0) : `${p.a0}-${Math.min(p.a1, A1)}`;
+    document.getElementById("contrib-desc").textContent = `(OpenStreetMap, ${per}, toute la commune)`;
+    document.getElementById("outils-desc").textContent = `(part des modifications, ${per})`;
+    const chiffre = (v, u, s) => `<div class="chiffre"><div class="c-valeur">${v}<span class="c-unite">${u}</span></div><div class="c-sous">${s}</div></div>`;
+    document.getElementById("contrib-chiffres").innerHTML = !x.modifications
+      ? `<p class="vide">Aucune modification des aménagements cyclables sur la période.</p>`
+      : chiffre(fmt.n0(x.contributeurs), x.contributeurs > 1 ? "comptes" : "compte",
+          `${x.contributeurs > 1 ? "ont" : "a"} modifié le réseau cyclable (${pl(x.modifications, "modification", "modifications")})`)
+        + chiffre(fmt.n0(x.comptes_moitie), x.comptes_moitie > 1 ? "comptes" : "compte",
+          `${x.comptes_moitie > 1 ? "font" : "fait"} la moitié des modifications${x.contributeurs > 10 ? ` ; les 10 plus actifs : ${fmt.pct(x.part_10)}` : ""}`)
+        + (x.part_officiels != null
+          ? chiffre(fmt.n0(100 * x.part_officiels), "%", "des modifications par les comptes de la collectivité")
+          : chiffre(fmt.n0(100 * x.part_mobile), "%", "des modifications faites sur le terrain, avec une appli mobile"));
+    const m = etat.mContrib;
+    document.getElementById("contrib-legende").textContent = m === "contributeurs"
+      ? "Comptes actifs par an (cliquer une barre pour filtrer)" : "Modifications par an (cliquer une barre pour filtrer)";
+    gContrib.data.datasets[0].data = PA.map((y) => y[m]);
+    gContrib.data.datasets[0].backgroundColor = PA.map((y) => (y.annee >= p.a0 && y.annee <= p.a1 ? "#3987e5" : "rgba(57,135,229,.28)"));
+    gContrib.update();
+    tables.contrib = { cols: ["Année", "Comptes actifs", "dont nouveaux", "Modifications"],
+      rows: PA.map((y) => [lib(y.annee), fmt.n0(y.contributeurs), fmt.n0(y.nouveaux), fmt.n0(y.modifications)]) };
+    const o = x.outils || [];
+    gOutils.data.labels = o.map((t) => t.outil);
+    gOutils.data.datasets[0].data = o.map((t) => +(100 * t.part).toFixed(1));
+    gOutils.options.plugins.etiquettes = { format: (i) => fmt.n0(100 * o[i].part) + " %" };
+    gOutils.update();
+    tables.outils = { cols: ["Outil", "Part des modifications"], rows: o.map((t) => [t.outil, fmt.n0(100 * t.part) + " %"]) };
+  }
+
   // Bascule graphique <-> tableau (accessibilité)
   document.querySelectorAll("[data-table]").forEach((b) => b.addEventListener("click", () => {
     const w = b.closest(".widget"), on = b.getAttribute("aria-pressed") !== "true";
@@ -502,6 +608,11 @@
     ${ind.totaux.stationnements_sans_capacite} sites n'ont pas de capacité renseignée.</p>
     <p><b>Contrôle qualité.</b> ${qc.controles.length} contrôles automatiques à chaque campagne, ${qcOk ? "aucun bloquant sur cette version" : "au moins un bloquant sur cette version"}.
     Version ${D.version}${hist.valide_par ? `, validée par ${echapper(hist.valide_par)}` : ""}.</p>
+    ${CO ? `<p><b>Contributeurs.</b> Comptes OpenStreetMap qui ont créé ou modifié les attributs vélo des voies (cycleway, bicycle…),
+    d'après l'historique ohsome et les changesets de l'API OpenStreetMap. Une modification compte une fois par objet et par changeset ;
+    les suppressions ne sont pas visibles. Aucun pseudo n'est conservé : seuls des totaux sont publiés.
+    ${CO.meta.comptes_officiels_declares ? `${pl(CO.meta.comptes_officiels_declares, "compte", "comptes")} de la collectivité déclaré${CO.meta.comptes_officiels_declares > 1 ? "s" : ""}.`
+      : `Aucun compte de la collectivité n'est déclaré pour ${echapper(MV.commune.nom)} : la part des services n'est pas mesurée.`}</p>` : ""}
     <p><b>Sources.</b> Aménagements et stationnement © contributeurs OpenStreetMap (ODbL) ; quartiers : IRIS © IGN ; fonds de carte © IGN.</p>
     <p><a href="${MV.lien("../index.html#qualite")}">Détail des contrôles et des versions sur le portail</a></p>
     <p><b>Crédits.</b> ${MV.credit}</p>`;
@@ -576,7 +687,7 @@
   });
 
   function majTout(zoom) {
-    majTuiles(); majAnnees(); majCumul(); majTypes(); majQuartiers(); majListe(); majCarte(zoom);
+    majTuiles(); majAnnees(); majCumul(); majTypes(); majQuartiers(); majListe(); majContrib(); majCarte(zoom);
     Object.keys(tables).forEach(rendreTable);
   }
   majTout(false);

@@ -44,6 +44,7 @@ Les autres captures (portail, fiche au clic, affichage mobile) sont dans `docs/c
 |---|---|---|
 | **1. Données** | `01_donnees/collecte.py` | Collecte multi-sources : historique complet OSM des aménagements et du stationnement (API ohsome), IRIS (WFS Géoplateforme IGN), limite communale (geo.api.gouv.fr), linéaire de voirie. Manifeste des sources avec empreinte SHA-256. |
 | **2. Traitement** | `02_traitement/traitement.py`, `osm_vers_schema.py` | Nettoyage (géométries, micro-segments, doublons), normalisation au **schéma national des aménagements cyclables**, Lambert-93, datation annuelle, rattachement aux quartiers, **15 contrôles qualité** dont certains bloquants. |
+| | `02_traitement/contributeurs.py` | **Profil des contributeurs** OSM du réseau cyclable : nombre de comptes, concentration, outils utilisés, part des comptes de la collectivité déclarés dans `config.py`. Seuls des totaux sont publiés, aucun pseudo n'est conservé. |
 | **3. Publication** | `03_publication/publication.py` | Couches publiées en GeoJSON avec leur descripteur de service (champs, alias, emprise), vignettes, catalogue, export au schéma national. Refus si un contrôle bloque, validateur obligatoire en cas d'alerte, archivage de la version précédente. |
 | **4. Carte web + tableau de bord** | `04_applications/` | Portail, carte web et tableau de bord, en HTML statique (MapLibre GL JS, Chart.js, Calcite Design System). |
 | **5. Mise à jour annuelle** | `05_mise_a_jour/`, `.github/workflows/` | Campagne en deux temps : traitement et rapport d'écarts, puis publication après validation métier. Journal, checklist, modèle de saisie des chantiers livrés. |
@@ -158,7 +159,7 @@ le portail (bloc « Comparer les communes ») ou le bouton « Comparer » du tab
 index.html                   redirection vers le portail (page d'accueil du site)
 config.py                    paramètres communs (commune, année de référence, tolérances)
 01_donnees/                  collecte.py, brutes/<commune>/ (seul manifest.json est versionné)
-02_traitement/               traitement.py, osm_vers_schema.py, sorties/<commune>/ (GPKG Lambert-93, GeoJSON, QC, indicateurs)
+02_traitement/               traitement.py, osm_vers_schema.py, contributeurs.py, sorties/<commune>/ (GPKG Lambert-93, GeoJSON, QC, indicateurs, contributeurs)
 03_publication/              publication.py, comparaison.py, services/<commune>/ (couches, descripteurs, vignettes, catalogue),
                              services/comparaison.json
 04_applications/             index.html (portail), carte/, tableau-de-bord/, comparaison/, assets/,

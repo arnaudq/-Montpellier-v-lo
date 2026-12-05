@@ -130,6 +130,14 @@ MANDATS = [
     {"id": "m2020", "libelle": "Mandat 2020-2026", "debut": 2020, "fin": 2026},
 ]
 
+# --- Contributeurs OpenStreetMap ------------------------------------------------
+# Comptes OSM d'institutions (service voirie de la ville, de la métropole…), par code INSEE.
+# Le profil des contributeurs (02_traitement/contributeurs.py) mesure la part de leurs modifications.
+# Uniquement des comptes d'organisation : un compte personnel n'est jamais nommé ici.
+COMPTES_OFFICIELS: dict[str, list[str]] = {
+    # "93048": ["Nom du compte de la ville"],
+}
+
 # --- Projections ------------------------------------------------------------
 CRS_WEB = "EPSG:4326"
 CRS_METRIQUE = "EPSG:2154"  # Lambert-93, pour toutes les longueurs

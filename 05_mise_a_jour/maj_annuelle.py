@@ -3,7 +3,8 @@
 Campagne en deux temps, pour garder une validation humaine avant toute republication :
 
   1) python 05_mise_a_jour/maj_annuelle.py
-       collecte -> traitement + contrôle qualité -> rapport d'écarts avec la version en ligne
+       collecte -> traitement + contrôle qualité -> profil des contributeurs OSM
+       -> rapport d'écarts avec la version en ligne
        puis s'arrête « en attente de validation métier » (la version publiée reste inchangée)
 
   2) python 05_mise_a_jour/maj_annuelle.py --publier --valide-par "Nom, service"
@@ -155,6 +156,9 @@ def main() -> int:
     if code != 0:
         journal(f"Échec du traitement (code {code})")
         return code
+    # Profil des contributeurs OSM : utile mais pas indispensable, son échec ne bloque pas la campagne
+    if etape("02_traitement/contributeurs.py") != 0:
+        journal("Profil des contributeurs non calculé (API OpenStreetMap indisponible ?) : la campagne continue sans lui")
     rapport = rapport_ecarts()
     journal(f"Traitement OK, en attente de validation métier : {rapport.relative_to(C.ROOT)}")
     print(f"\nÀ faire : relire {rapport.relative_to(C.ROOT)} et la checklist, puis publier avec --publier --valide-par.")
