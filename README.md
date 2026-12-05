@@ -42,7 +42,7 @@ Les autres captures (portail, fiche au clic, affichage mobile) sont dans `docs/c
 
 | Étape | Script / dossier | Ce qui est fait |
 |---|---|---|
-| **1. Données** | `01_donnees/collecte.py` | Collecte multi-sources : historique complet OSM des aménagements et du stationnement (API ohsome), IRIS (WFS Géoplateforme IGN), limite communale (geo.api.gouv.fr), linéaire de voirie. Manifeste des sources avec empreinte SHA-256. |
+| **1. Données** | `01_donnees/collecte.py` | Collecte multi-sources : historique complet OSM des aménagements et du stationnement (API ohsome v2, avec clé gratuite), IRIS (WFS Géoplateforme IGN), limite communale (geo.api.gouv.fr), linéaire de voirie. Manifeste des sources avec empreinte SHA-256. |
 | **2. Traitement** | `02_traitement/traitement.py`, `osm_vers_schema.py` | Nettoyage (géométries, micro-segments, doublons), normalisation au **schéma national des aménagements cyclables**, Lambert-93, datation annuelle, rattachement aux quartiers, **15 contrôles qualité** dont certains bloquants. |
 | | `02_traitement/contributeurs.py` | **Profil des contributeurs** OSM du réseau cyclable : nombre de comptes, concentration, outils utilisés, part des comptes de la collectivité déclarés dans `config.py`. Seuls des totaux sont publiés, aucun pseudo n'est conservé. |
 | **3. Publication** | `03_publication/publication.py` | Couches publiées en GeoJSON avec leur descripteur de service (champs, alias, emprise), vignettes, catalogue, export au schéma national. Refus si un contrôle bloque, validateur obligatoire en cas d'alerte, archivage de la version précédente. |
@@ -105,9 +105,15 @@ Trois workflows GitHub Actions font tourner la chaîne sans poste de travail :
 Réglages à faire une fois dans le dépôt (**Settings**) :
 
 - **Pages** → *Build and deployment* → *Source* : **GitHub Actions** ;
-- **Actions** → *General* → *Workflow permissions* : cocher **Allow GitHub Actions to create and approve pull requests**.
+- **Actions** → *General* → *Workflow permissions* : cocher **Allow GitHub Actions to create and approve pull requests** ;
+- **Secrets and variables** → *Actions* → *New repository secret* : `OHSOME_API_KEY`, la clé de l'API ohsome.
 
 ## Lancer une campagne en local (Windows)
+
+La collecte passe par l'API ohsome v2, qui demande une clé gratuite : la créer sur
+[account.heigit.org](https://account.heigit.org/), puis la coller dans un fichier `.env` à la racine du dépôt,
+sur la ligne `OHSOME_API_KEY=<votre clé>`. Ce fichier est exclu de Git. La variable d'environnement
+`OHSOME_API_KEY` fonctionne aussi.
 
 ```bat
 python -m venv .venv
@@ -173,7 +179,8 @@ docs/captures/               captures d'écran des applications
 
 - La date de cartographie dans OSM peut suivre de quelques semaines à quelques mois la date des travaux.
   Les premières années (2014-2016) reflètent aussi le rattrapage de la cartographie.
-- 2026 est partiel : l'API ohsome a environ trois mois de décalage (données au 27/07/2026).
+- 2026 est partiel : les versions publiées ont été collectées avec l'API ohsome v1, qui avait environ trois mois
+  de décalage (données au 27/07/2026). L'API v2, utilisée depuis décembre 2026, est à jour à quelques heures près.
 - Le linéaire est mesuré en axe de voie : une rue équipée des deux côtés compte une fois.
 - Trois voies portaient une piste notée sur la route alors qu'elle est déjà dessinée à part (boulevard Chanzy,
   boulevard de la Boissière), soit 0,44 km compté deux fois. Le traitement les corrige automatiquement (contrôle C10),

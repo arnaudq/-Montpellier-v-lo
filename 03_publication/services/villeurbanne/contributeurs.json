@@ -5,115 +5,115 @@
   "date_donnees_osm": "2026-07-27",
   "annee_debut": 2014,
   "annee_fin": 2026,
-  "date_calcul": "2026-12-03T21:28:38+00:00",
+  "date_calcul": "2026-12-05T01:38:28+00:00",
   "comptes_officiels_declares": 0,
   "changesets_introuvables": 0,
   "sources": "Historique OpenStreetMap (API ohsome) et changesets (API OpenStreetMap)",
-  "methode": "Une modification est une version d'objet qui crée ou change ses attributs vélo, comptée une fois par objet et par changeset. Aucun pseudo n'est conservé."
+  "methode": "Une modification est une version d'objet qui crée ou change ses attributs vélo, comptée une fois par objet et par changeset, si elle a duré au moins 24 h (vandalisme annulé et erreurs aussitôt corrigées exclus). Aucun pseudo n'est conservé."
  },
  "par_annee": [
   {
    "annee": 2014,
-   "modifications": 119,
-   "contributeurs": 16,
-   "nouveaux": 16
+   "modifications": 116,
+   "contributeurs": 15,
+   "nouveaux": 15
   },
   {
    "annee": 2015,
-   "modifications": 54,
+   "modifications": 53,
    "contributeurs": 14,
    "nouveaux": 7
   },
   {
    "annee": 2016,
-   "modifications": 93,
+   "modifications": 92,
    "contributeurs": 19,
    "nouveaux": 12
   },
   {
    "annee": 2017,
-   "modifications": 144,
+   "modifications": 140,
    "contributeurs": 17,
-   "nouveaux": 9
+   "nouveaux": 10
   },
   {
    "annee": 2018,
-   "modifications": 129,
-   "contributeurs": 19,
-   "nouveaux": 12
+   "modifications": 125,
+   "contributeurs": 20,
+   "nouveaux": 13
   },
   {
    "annee": 2019,
-   "modifications": 142,
+   "modifications": 138,
    "contributeurs": 25,
    "nouveaux": 15
   },
   {
    "annee": 2020,
-   "modifications": 312,
-   "contributeurs": 23,
-   "nouveaux": 13
+   "modifications": 304,
+   "contributeurs": 22,
+   "nouveaux": 12
   },
   {
    "annee": 2021,
-   "modifications": 379,
+   "modifications": 373,
    "contributeurs": 49,
-   "nouveaux": 31
+   "nouveaux": 32
   },
   {
    "annee": 2022,
-   "modifications": 326,
+   "modifications": 317,
    "contributeurs": 58,
    "nouveaux": 36
   },
   {
    "annee": 2023,
-   "modifications": 404,
+   "modifications": 401,
    "contributeurs": 38,
    "nouveaux": 18
   },
   {
    "annee": 2024,
-   "modifications": 250,
-   "contributeurs": 34,
+   "modifications": 242,
+   "contributeurs": 35,
    "nouveaux": 20
   },
   {
    "annee": 2025,
-   "modifications": 419,
-   "contributeurs": 46,
+   "modifications": 416,
+   "contributeurs": 47,
    "nouveaux": 30
   },
   {
    "annee": 2026,
-   "modifications": 347,
+   "modifications": 339,
    "contributeurs": 34,
    "nouveaux": 16
   }
  ],
  "periodes": {
   "tout": {
-   "modifications": 3118,
-   "contributeurs": 235,
+   "modifications": 3056,
+   "contributeurs": 236,
    "comptes_moitie": 15,
-   "part_1": 0.079,
+   "part_1": 0.078,
    "part_5": 0.261,
-   "part_10": 0.401,
-   "comptes_une_modif": 68,
-   "part_mobile": 0.345,
+   "part_10": 0.4,
+   "comptes_une_modif": 69,
+   "part_mobile": 0.349,
    "part_officiels": null,
    "outils": [
     {
      "outil": "StreetComplete",
-     "part": 0.342
+     "part": 0.345
     },
     {
      "outil": "iD",
-     "part": 0.316
+     "part": 0.314
     },
     {
      "outil": "JOSM",
-     "part": 0.308
+     "part": 0.307
     },
     {
      "outil": "Potlatch",
@@ -126,31 +126,31 @@
    ]
   },
   "m2014": {
-   "modifications": 681,
-   "contributeurs": 71,
+   "modifications": 664,
+   "contributeurs": 72,
    "comptes_moitie": 6,
-   "part_1": 0.112,
-   "part_5": 0.473,
-   "part_10": 0.656,
-   "comptes_une_modif": 20,
-   "part_mobile": 0.172,
+   "part_1": 0.114,
+   "part_5": 0.479,
+   "part_10": 0.66,
+   "comptes_une_modif": 22,
+   "part_mobile": 0.175,
    "part_officiels": null,
    "outils": [
     {
      "outil": "JOSM",
-     "part": 0.504
+     "part": 0.5
     },
     {
      "outil": "iD",
-     "part": 0.204
+     "part": 0.206
     },
     {
      "outil": "StreetComplete",
-     "part": 0.172
+     "part": 0.175
     },
     {
      "outil": "Potlatch",
-     "part": 0.115
+     "part": 0.113
     },
     {
      "outil": "Autres outils",
@@ -159,106 +159,106 @@
    ]
   },
   "m2020": {
-   "modifications": 2437,
+   "modifications": 2392,
    "contributeurs": 184,
    "comptes_moitie": 13,
-   "part_1": 0.09,
-   "part_5": 0.267,
-   "part_10": 0.426,
-   "comptes_une_modif": 54,
-   "part_mobile": 0.394,
+   "part_1": 0.089,
+   "part_5": 0.264,
+   "part_10": 0.424,
+   "comptes_une_modif": 53,
+   "part_mobile": 0.397,
    "part_officiels": null,
    "outils": [
     {
      "outil": "StreetComplete",
-     "part": 0.389
+     "part": 0.393
     },
     {
      "outil": "iD",
-     "part": 0.348
+     "part": 0.344
     },
     {
      "outil": "JOSM",
-     "part": 0.254
+     "part": 0.253
     },
     {
      "outil": "Autres outils",
-     "part": 0.009
+     "part": 0.01
     }
    ]
   },
   "a2014": {
-   "modifications": 119,
-   "contributeurs": 16,
+   "modifications": 116,
+   "contributeurs": 15,
    "comptes_moitie": 2,
-   "part_1": 0.403,
-   "part_5": 0.849,
-   "part_10": 0.95,
-   "comptes_une_modif": 7,
+   "part_1": 0.397,
+   "part_5": 0.853,
+   "part_10": 0.957,
+   "comptes_une_modif": 6,
    "part_mobile": 0.0,
    "part_officiels": null,
    "outils": [
     {
      "outil": "JOSM",
-     "part": 0.462
+     "part": 0.466
     },
     {
      "outil": "Potlatch",
-     "part": 0.454
+     "part": 0.448
     },
     {
      "outil": "iD",
-     "part": 0.084
+     "part": 0.086
     }
    ]
   },
   "a2015": {
-   "modifications": 54,
+   "modifications": 53,
    "contributeurs": 14,
    "comptes_moitie": 3,
-   "part_1": 0.222,
-   "part_5": 0.704,
-   "part_10": 0.926,
+   "part_1": 0.226,
+   "part_5": 0.698,
+   "part_10": 0.925,
    "comptes_une_modif": 4,
    "part_mobile": 0.0,
    "part_officiels": null,
    "outils": [
     {
      "outil": "JOSM",
-     "part": 0.574
+     "part": 0.585
     },
     {
      "outil": "Potlatch",
-     "part": 0.278
+     "part": 0.264
     },
     {
      "outil": "iD",
-     "part": 0.148
+     "part": 0.151
     }
    ]
   },
   "a2016": {
-   "modifications": 93,
+   "modifications": 92,
    "contributeurs": 19,
    "comptes_moitie": 2,
-   "part_1": 0.43,
-   "part_5": 0.699,
-   "part_10": 0.849,
-   "comptes_une_modif": 4,
+   "part_1": 0.435,
+   "part_5": 0.707,
+   "part_10": 0.859,
+   "comptes_une_modif": 5,
    "part_mobile": 0.0,
    "part_officiels": null,
    "outils": [
     {
      "outil": "JOSM",
-     "part": 0.634
+     "part": 0.63
     },
     {
      "outil": "iD",
-     "part": 0.258
+     "part": 0.261
     },
     {
      "outil": "Potlatch",
-     "part": 0.086
+     "part": 0.087
     },
     {
      "outil": "Autres outils",
@@ -267,52 +267,52 @@
    ]
   },
   "a2017": {
-   "modifications": 144,
+   "modifications": 140,
    "contributeurs": 17,
    "comptes_moitie": 4,
-   "part_1": 0.243,
-   "part_5": 0.667,
-   "part_10": 0.917,
+   "part_1": 0.25,
+   "part_5": 0.657,
+   "part_10": 0.914,
    "comptes_une_modif": 4,
-   "part_mobile": 0.111,
+   "part_mobile": 0.114,
    "part_officiels": null,
    "outils": [
     {
      "outil": "JOSM",
-     "part": 0.743
+     "part": 0.736
     },
     {
      "outil": "iD",
-     "part": 0.146
+     "part": 0.15
     },
     {
      "outil": "StreetComplete",
-     "part": 0.111
+     "part": 0.114
     }
    ]
   },
   "a2018": {
-   "modifications": 129,
-   "contributeurs": 19,
+   "modifications": 125,
+   "contributeurs": 20,
    "comptes_moitie": 4,
-   "part_1": 0.248,
-   "part_5": 0.682,
-   "part_10": 0.876,
-   "comptes_une_modif": 4,
-   "part_mobile": 0.496,
+   "part_1": 0.256,
+   "part_5": 0.688,
+   "part_10": 0.872,
+   "comptes_une_modif": 5,
+   "part_mobile": 0.504,
    "part_officiels": null,
    "outils": [
     {
      "outil": "StreetComplete",
-     "part": 0.496
+     "part": 0.504
     },
     {
      "outil": "JOSM",
-     "part": 0.333
+     "part": 0.336
     },
     {
      "outil": "iD",
-     "part": 0.155
+     "part": 0.144
     },
     {
      "outil": "Autres outils",
@@ -321,27 +321,27 @@
    ]
   },
   "a2019": {
-   "modifications": 142,
+   "modifications": 138,
    "contributeurs": 25,
    "comptes_moitie": 5,
-   "part_1": 0.197,
-   "part_5": 0.549,
-   "part_10": 0.838,
+   "part_1": 0.203,
+   "part_5": 0.543,
+   "part_10": 0.833,
    "comptes_une_modif": 10,
-   "part_mobile": 0.261,
+   "part_mobile": 0.268,
    "part_officiels": null,
    "outils": [
     {
      "outil": "iD",
-     "part": 0.394
+     "part": 0.406
     },
     {
      "outil": "JOSM",
-     "part": 0.338
+     "part": 0.319
     },
     {
      "outil": "StreetComplete",
-     "part": 0.261
+     "part": 0.268
     },
     {
      "outil": "Autres outils",
@@ -350,14 +350,14 @@
    ]
   },
   "a2020": {
-   "modifications": 312,
-   "contributeurs": 23,
+   "modifications": 304,
+   "contributeurs": 22,
    "comptes_moitie": 4,
-   "part_1": 0.163,
-   "part_5": 0.696,
-   "part_10": 0.888,
+   "part_1": 0.158,
+   "part_5": 0.697,
+   "part_10": 0.895,
    "comptes_une_modif": 2,
-   "part_mobile": 0.106,
+   "part_mobile": 0.109,
    "part_officiels": null,
    "outils": [
     {
@@ -366,11 +366,11 @@
     },
     {
      "outil": "iD",
-     "part": 0.247
+     "part": 0.243
     },
     {
      "outil": "StreetComplete",
-     "part": 0.106
+     "part": 0.109
     },
     {
      "outil": "Autres outils",
@@ -379,27 +379,27 @@
    ]
   },
   "a2021": {
-   "modifications": 379,
+   "modifications": 373,
    "contributeurs": 49,
    "comptes_moitie": 5,
-   "part_1": 0.174,
-   "part_5": 0.533,
-   "part_10": 0.718,
+   "part_1": 0.177,
+   "part_5": 0.542,
+   "part_10": 0.721,
    "comptes_une_modif": 17,
-   "part_mobile": 0.317,
+   "part_mobile": 0.319,
    "part_officiels": null,
    "outils": [
     {
      "outil": "iD",
-     "part": 0.391
+     "part": 0.386
     },
     {
      "outil": "StreetComplete",
-     "part": 0.317
+     "part": 0.319
     },
     {
      "outil": "JOSM",
-     "part": 0.288
+     "part": 0.29
     },
     {
      "outil": "Autres outils",
@@ -408,52 +408,52 @@
    ]
   },
   "a2022": {
-   "modifications": 326,
+   "modifications": 317,
    "contributeurs": 58,
    "comptes_moitie": 8,
-   "part_1": 0.12,
-   "part_5": 0.396,
-   "part_10": 0.592,
+   "part_1": 0.104,
+   "part_5": 0.388,
+   "part_10": 0.587,
    "comptes_une_modif": 22,
-   "part_mobile": 0.663,
+   "part_mobile": 0.672,
    "part_officiels": null,
    "outils": [
     {
      "outil": "StreetComplete",
-     "part": 0.663
+     "part": 0.672
     },
     {
      "outil": "JOSM",
-     "part": 0.196
+     "part": 0.183
     },
     {
      "outil": "iD",
-     "part": 0.141
+     "part": 0.145
     }
    ]
   },
   "a2023": {
-   "modifications": 404,
+   "modifications": 401,
    "contributeurs": 38,
    "comptes_moitie": 4,
-   "part_1": 0.334,
-   "part_5": 0.569,
-   "part_10": 0.743,
+   "part_1": 0.332,
+   "part_5": 0.566,
+   "part_10": 0.741,
    "comptes_une_modif": 8,
-   "part_mobile": 0.542,
+   "part_mobile": 0.544,
    "part_officiels": null,
    "outils": [
     {
      "outil": "StreetComplete",
-     "part": 0.54
+     "part": 0.541
     },
     {
      "outil": "iD",
-     "part": 0.275
+     "part": 0.272
     },
     {
      "outil": "JOSM",
-     "part": 0.176
+     "part": 0.177
     },
     {
      "outil": "Autres outils",
@@ -462,56 +462,56 @@
    ]
   },
   "a2024": {
-   "modifications": 250,
-   "contributeurs": 34,
+   "modifications": 242,
+   "contributeurs": 35,
    "comptes_moitie": 4,
-   "part_1": 0.176,
-   "part_5": 0.584,
-   "part_10": 0.808,
-   "comptes_une_modif": 8,
-   "part_mobile": 0.284,
+   "part_1": 0.182,
+   "part_5": 0.57,
+   "part_10": 0.781,
+   "comptes_une_modif": 9,
+   "part_mobile": 0.285,
    "part_officiels": null,
    "outils": [
     {
      "outil": "iD",
-     "part": 0.384
+     "part": 0.376
     },
     {
      "outil": "JOSM",
-     "part": 0.32
+     "part": 0.326
     },
     {
      "outil": "StreetComplete",
-     "part": 0.276
+     "part": 0.277
     },
     {
      "outil": "Autres outils",
-     "part": 0.02
+     "part": 0.021
     }
    ]
   },
   "a2025": {
-   "modifications": 419,
-   "contributeurs": 46,
+   "modifications": 416,
+   "contributeurs": 47,
    "comptes_moitie": 4,
-   "part_1": 0.179,
-   "part_5": 0.599,
-   "part_10": 0.8,
-   "comptes_une_modif": 16,
-   "part_mobile": 0.558,
+   "part_1": 0.18,
+   "part_5": 0.601,
+   "part_10": 0.798,
+   "comptes_une_modif": 17,
+   "part_mobile": 0.56,
    "part_officiels": null,
    "outils": [
     {
      "outil": "StreetComplete",
-     "part": 0.539
+     "part": 0.541
     },
     {
      "outil": "iD",
-     "part": 0.317
+     "part": 0.312
     },
     {
      "outil": "JOSM",
-     "part": 0.124
+     "part": 0.127
     },
     {
      "outil": "Autres outils",
@@ -520,27 +520,27 @@
    ]
   },
   "a2026": {
-   "modifications": 347,
+   "modifications": 339,
    "contributeurs": 34,
    "comptes_moitie": 3,
-   "part_1": 0.242,
-   "part_5": 0.723,
-   "part_10": 0.85,
+   "part_1": 0.248,
+   "part_5": 0.72,
+   "part_10": 0.847,
    "comptes_une_modif": 10,
-   "part_mobile": 0.193,
+   "part_mobile": 0.192,
    "part_officiels": null,
    "outils": [
     {
      "outil": "iD",
-     "part": 0.68
+     "part": 0.678
     },
     {
      "outil": "StreetComplete",
-     "part": 0.193
+     "part": 0.192
     },
     {
      "outil": "JOSM",
-     "part": 0.127
+     "part": 0.13
     }
    ]
   }

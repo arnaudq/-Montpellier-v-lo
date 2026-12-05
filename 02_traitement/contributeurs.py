@@ -11,6 +11,9 @@ Une modification est une nouvelle version d'un objet OSM qui touche à ses attri
 aménagement, ajout ou changement de cycleway*, bicycle*, oneway:bicycle, etc. Elle est comptée une fois
 par objet et par changeset. Les déplacements de nœuds et les changements d'autres attributs (nom,
 vitesse…) ne comptent pas. Les suppressions n'apparaissent pas dans l'historique et ne comptent pas.
+Une version remplacée ou supprimée moins de 24 h après sa création ne compte pas non plus : vandalisme
+annulé, erreur aussitôt corrigée. Sans ce filtre, une vague de vandalisme (juin 2024 à Montreuil) ajoute
+des comptes qui n'ont rien laissé dans les données, et le résultat dépend de la complétude de la source.
 
 Données personnelles : les pseudos OSM en sont. Ils restent en mémoire le temps du calcul et ne sont
 écrits nulle part : la sortie ne contient que des agrégats (nombre de comptes, concentration, outils).
@@ -46,6 +49,7 @@ OUTILS = [("streetcomplete", "StreetComplete"), ("every door", "Every Door"), ("
 MOBILES = {"StreetComplete", "Every Door", "Vespucci", "Go Map!!", "OsmAnd", "MapComplete", "Organic Maps"}
 AUTRES = "Autres outils"
 SEUIL_OUTIL = 0.02  # un outil sous 2 % des modifications de la période rejoint « Autres outils »
+DUREE_MIN_S = 24 * 3600  # une version remplacée ou supprimée plus vite n'est pas une modification durable
 
 
 def log(msg: str) -> None:
@@ -65,16 +69,31 @@ def signature_velo(props: dict) -> tuple:
     return tuple(sorted(sig))
 
 
-def modifications(features: list[dict], debut: str) -> list[tuple[int, int]]:
-    """(changeset, année) de chaque modification des attributs vélo, une fois par objet et par changeset."""
-    par_objet = defaultdict(list)
+def _date(texte: str) -> datetime:
+    """« 2026-07-27T09:00Z » ou « 2026-07-27T09:00:00Z » -> date UTC."""
+    return datetime.fromisoformat(texte.replace("Z", "+00:00"))
+
+
+def modifications(features: list[dict], debut: str, fin: str) -> list[tuple[int, int]]:
+    """(changeset, année) de chaque modification durable des attributs vélo, une fois par objet et par changeset."""
+    par_objet, vie = defaultdict(list), {}
     for f in features:
-        par_objet[f["properties"]["@osmId"]].append(f["properties"])
+        p = f["properties"]
+        par_objet[p["@osmId"]].append(p)
+        # Durée de vie d'une version, toutes ses géométries confondues (un nœud déplacé découpe la version)
+        cle, a, b = (p["@osmId"], p["@version"]), _date(p["@validFrom"]), _date(p["@validTo"])
+        a0, b0 = vie.get(cle, (a, b))
+        vie[cle] = (min(a, a0), max(b, b0))
+    t_fin = _date(fin)
     vues, res = set(), []
     for objet, versions in par_objet.items():
         versions.sort(key=lambda p: p["@validFrom"])
         sig_avant, fin_avant = None, None
         for p in versions:
+            a, b = vie[(objet, p["@version"])]
+            if b < t_fin and (b - a).total_seconds() < DUREE_MIN_S:
+                fin_avant = p["@validTo"]  # version éphémère ignorée, sans rompre la continuité de l'objet
+                continue
             sig = signature_velo(p)
             # Apparition (création, ajout d'un attribut vélo, entrée dans la zone) ou changement des attributs vélo.
             # Les versions qui démarrent au début de la période décrivent l'existant, pas une modification.
@@ -164,7 +183,7 @@ def main() -> int:
     if features and "@changesetId" not in features[0]["properties"]:
         log("Historique sans métadonnées (@changesetId) : relancer 01_donnees/collecte.py")
         return 1
-    mods = modifications(features, f"{a0}-01-01T00:00:00Z")
+    mods = modifications(features, f"{a0}-01-01T00:00:00Z", date_osm)
     ids = {cs for cs, _ in mods}
     log(f"{len(mods)} modifications des attributs vélo, réparties dans {len(ids)} changesets ; auteurs lus sur l'API OSM")
     auteurs = changesets(ids)
@@ -202,7 +221,8 @@ def main() -> int:
             "comptes_officiels_declares": len(officiels), "changesets_introuvables": introuvables,
             "sources": "Historique OpenStreetMap (API ohsome) et changesets (API OpenStreetMap)",
             "methode": "Une modification est une version d'objet qui crée ou change ses attributs vélo, "
-                       "comptée une fois par objet et par changeset. Aucun pseudo n'est conservé.",
+                       "comptée une fois par objet et par changeset, si elle a duré au moins 24 h "
+                       "(vandalisme annulé et erreurs aussitôt corrigées exclus). Aucun pseudo n'est conservé.",
         },
         "par_annee": par_annee,
         "periodes": periodes,

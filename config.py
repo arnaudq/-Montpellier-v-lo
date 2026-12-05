@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent
 USER_AGENT = "montreuil-velo/1.0 (chaine SIG open source)"
 GEO_API = "https://geo.api.gouv.fr"
 WFS_IGN = "https://data.geopf.fr/wfs/ows"
-OHSOME = "https://api.ohsome.org/v1"
+OHSOME = "https://api.heigit.org/ohsome-api/v2"  # clé d'API gratuite : variable d'environnement OHSOME_API_KEY
 
 # --- Territoire -------------------------------------------------------------
 COMMUNE_PAR_DEFAUT = "93048"

@@ -610,7 +610,7 @@
     Version ${D.version}${hist.valide_par ? `, validée par ${echapper(hist.valide_par)}` : ""}.</p>
     ${CO ? `<p><b>Contributeurs.</b> Comptes OpenStreetMap qui ont créé ou modifié les attributs vélo des voies (cycleway, bicycle…),
     d'après l'historique ohsome et les changesets de l'API OpenStreetMap. Une modification compte une fois par objet et par changeset ;
-    les suppressions ne sont pas visibles. Aucun pseudo n'est conservé : seuls des totaux sont publiés.
+    celles défaites en moins de 24 h (vandalisme annulé, erreur aussitôt corrigée) sont écartées, et les suppressions ne sont pas visibles. Aucun pseudo n'est conservé : seuls des totaux sont publiés.
     ${CO.meta.comptes_officiels_declares ? `${pl(CO.meta.comptes_officiels_declares, "compte", "comptes")} de la collectivité déclaré${CO.meta.comptes_officiels_declares > 1 ? "s" : ""}.`
       : `Aucun compte de la collectivité n'est déclaré pour ${echapper(MV.commune.nom)} : la part des services n'est pas mesurée.`}</p>` : ""}
     <p><b>Sources.</b> Aménagements et stationnement © contributeurs OpenStreetMap (ODbL) ; quartiers : IRIS © IGN ; fonds de carte © IGN.</p>

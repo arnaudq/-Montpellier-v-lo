@@ -71,6 +71,8 @@ jobs:
       - name: Collecte, traitement, contrôle qualité et rapport d'écarts
         env:
           PYTHONIOENCODING: utf-8
+          # Clé de l'API ohsome v2 (gratuite, https://account.heigit.org/), en secret du dépôt
+          OHSOME_API_KEY: ${{ secrets.OHSOME_API_KEY }}
         run: python 05_mise_a_jour/maj_annuelle.py --commune ${{ matrix.commune.code }}
 
       - name: Rapport de la campagne

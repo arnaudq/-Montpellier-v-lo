@@ -3,6 +3,9 @@
 __pycache__/
 *.pyc
 
+# Clé de l'API ohsome (locale, jamais versionnée)
+.env
+
 # Données brutes : retéléchargées à chaque campagne (seul le manifeste des sources de chaque commune est suivi)
 01_donnees/brutes/**
 !01_donnees/brutes/*/
